@@ -48,6 +48,11 @@ class HomePage(BasePage):
         self.sort_select.select_option(value)
         return self
 
+    def filter_by_category(self, category: str):
+        with self.page.expect_response(lambda r: PRODUCT_LIST.search(r.url) is not None):
+            self.page.get_by_label(category, exact=True).check()
+        return self
+
     def product_card(self, name: str):
         # Exact name match: "Pliers" must not match "Combination Pliers".
         return self.product_names.filter(has_text=re.compile(rf"^\s*{re.escape(name)}\s*$"))
