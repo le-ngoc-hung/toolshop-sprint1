@@ -66,3 +66,55 @@ jobs:
             report.html
             test-results/
           retention-days: 7
+
+  buggy:
+    name: buggy (sprint5-with-bugs)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      SPRINT: sprint5-with-bugs
+      ROUTE_PREFIX: /#
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install Playwright browser
+        run: playwright install --with-deps chromium
+
+      - name: Start Toolshop BUGGY
+        run: bash toolshop/start.sh
+
+      - name: Check Toolshop BUGGY health
+        run: |
+          curl --fail --retry 10 --retry-delay 2 http://localhost:8091/status
+          curl --fail --retry 10 --retry-delay 2 http://localhost:4200
+
+      - name: Run full test suite on BUGGY
+        run: >
+          pytest
+          --browser chromium
+          -n 2
+          --tracing retain-on-failure
+          --screenshot only-on-failure
+          --html=report.html
+          --self-contained-html
+
+      - name: Upload BUGGY evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-buggy
+          path: |
+            report.html
+            test-results/
+          retention-days: 7

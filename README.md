@@ -1,37 +1,22 @@
-# toolshop-sprint1
+# toolshop-sprint1 — Đồ án Automation Testing
 
 [![CI](https://github.com/le-ngoc-hung/toolshop-sprint1/actions/workflows/ci.yml/badge.svg)](https://github.com/le-ngoc-hung/toolshop-sprint1/actions/workflows/ci.yml)
 
-## Sprint 2B
+Bộ kiểm thử tự động UI & API bằng **Python + Playwright + pytest** cho hệ thống Toolshop (bao gồm POM, BDD với `pytest-bdd`, chữa test flaky, săn lỗi trên môi trường BUGGY và tích hợp CI/CD GitHub Actions).
 
-This repository contains Playwright Python tests for the Toolshop UI and API,
-including a BDD cart flow implemented with pytest-bdd. The BDD feature covers
-opening a product, adding a quantity, and verifying line and cart totals.
+## 1. Phân công thành viên
 
-### Run locally
+| STT | Họ và tên | Nhiệm vụ chính |
+|---|---|---|
+| 1 | Lê Ngọc Hùng | Khung Page Object, chữa 5 test flaky (`clinic`), siết 7 assertion (`test_b4_loose.py`), cấu hình job `buggy` trong `ci.yml`, viết & soát test AI |
+| 2 | Trung Hiếu | Tái hiện tay và xác minh 5 lỗi thật trên BUGGY, hoàn thiện `docs/BUG_REPORT.md`, Review & Approve Pull Request |
+| 3 | Quang Huy | Kiểm thử chéo toàn bộ bộ test trên PROD/BUGGY, tổng hợp bảng test case, cập nhật `README.md` và ảnh bằng chứng CI |
 
-Start the private Toolshop environment and run the full suite:
+## 2. Cài đặt và cách chạy
 
+### Cài đặt môi trường
 ```powershell
-bash toolshop/start.sh
-$env:BASE_URL = "http://localhost:4200"
-$env:API_URL = "http://localhost:8091"
-$env:GITHUB_API_URL = "https://api.github.com"
-pytest
-```
-
-Run only the BDD cart scenarios:
-
-```powershell
-pytest tests/bdd -v
-```
-
-CI runs the complete suite in three matrix jobs, using the Docker Toolshop
-service and retaining the HTML report, screenshots, and Playwright traces for
-seven days.
-
-### Evidence
-
-Screenshots from a real GitHub Actions run and Playwright Trace Viewer should
-be added under `docs/screenshots/` after the first successful/diagnostic CI
-run. No generated or simulated evidence is included.
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+playwright install chromium
